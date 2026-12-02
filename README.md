@@ -50,7 +50,9 @@ A documentation repository and operational guide for running a dual-purpose pers
 | **19** | [Network Hardening (Zero Exposure)](guides/19-network-hardening-dns01-and-private-access.md) | ✅ Completed | Closed Ports 80 & 443, DuckDNS DNS-01 SSL challenges, 100% WireGuard-only privacy |
 | **20** | [Janus Unified CLI](guides/20-janus-unified-cli.md) | ✅ Completed | Terminal dashboard (`janus status`), 1-click Windows switch, manual backup & log tailing |
 | **21** | [GRUB Boot Management](guides/21-grub-boot-management-and-troubleshooting.md) | ✅ Completed | Enforced unattended auto-boot to Ubuntu, GRUB env variable cleanup & dual-boot runbook |
+| **22** | [API Standards & Testing](guides/22-api-standards-documentation-and-testing.md) | ✅ Completed | Bruno git-native collections, Scalar zero-overhead docs, Spectral CI linting |
 | **23** | [Container Update Tracking (WUD)](guides/23-container-update-tracking-wud.md) | ✅ Completed | Notify-only Docker update dashboard (`updates.your-domain`), Discord alerts & Prometheus |
+| **24** | [FileBrowser Quantum Cloud Drive](guides/24-filebrowser-quantum-cloud-drive.md) | ✅ Completed | Self-hosted Google Drive alternative, project isolation, video/audio streaming, ~30MB RAM |
 
 ---
 
@@ -175,7 +177,7 @@ A documentation repository and operational guide for running a dual-purpose pers
 20. [**Guide 20: Janus Unified CLI — Terminal Command Center**](guides/20-janus-unified-cli.md)
     * Single command interface (`/usr/local/bin/janus`) wrapping Docker, UFW, NVIDIA telemetry, and GRUB.
     * Real-time hardware telemetry dashboard (`janus status`) with colored usage bars for CPU, 40GB RAM, NVMe/HDD storage, and RTX 2070 GPU VRAM.
-    * Safe dual-boot switch (`janus to-windows`), manual backup triggers (`janus backup`), and fuzzy container log tailing (`janus logs <service>`).
+    * Safe dual-boot switch (`janus to-windows`), manual backup triggers (`janus backup`), fuzzy container log tailing (`janus logs <service>`), and automatic SSH login telemetry.
 
 21. [**Guide 21: GRUB Boot Management & Remote Dual-Boot Runbook**](guides/21-grub-boot-management-and-troubleshooting.md)
     * Permanent enforcement of headless auto-boot into Ubuntu Server on remote power-on.
@@ -195,6 +197,13 @@ A documentation repository and operational guide for running a dual-purpose pers
     * Batch Discord and Telegram notifications for new upstream tags and `:latest` image digests.
     * Docker label rules (`wud.watch`, `wud.watch.digest`, `wud.tag.include`) for local builds vs upstream images.
     * Prometheus `/metrics` scraping and Grafana stat query integration.
+
+24. [**Guide 24: Self-Hosted Cloud Drive with FileBrowser Quantum (FBQ)**](guides/24-filebrowser-quantum-cloud-drive.md)
+    * Self-hosted Google Drive alternative for project media, recordings, and design assets.
+    * In-browser streaming for MP4/MKV video recordings and image gallery lightboxes without heavy downloads.
+    * Direct file system access on 1TB HDD (`/data/storage/drive`) with zero proprietary database blobs.
+    * Multi-project isolation via scoped user permissions and password-protected, expiring share links.
+    * Ultra-lightweight Go container consuming **<35 MB RAM** on Coolify PaaS behind Traefik SSL.
 
 ---
 
