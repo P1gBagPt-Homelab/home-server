@@ -1,4 +1,4 @@
-# Guide 23: Self-Hosted Cloud Drive with FileBrowser Quantum (FBQ)
+# Guide 24: Self-Hosted Cloud Drive with FileBrowser Quantum (FBQ)
 
 > **Status**: ✅ **Standard Operational Specification for Project Janus**  
 > * **Service**: [FileBrowser Quantum (FBQ)](https://github.com/gtsteffaniak/filebrowser) (Actively maintained, modern Go fork)  
