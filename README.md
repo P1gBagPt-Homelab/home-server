@@ -50,6 +50,8 @@ A documentation repository and operational guide for running a dual-purpose pers
 | **19** | [Network Hardening (Zero Exposure)](guides/19-network-hardening-dns01-and-private-access.md) | ✅ Completed | Closed Ports 80 & 443, DuckDNS DNS-01 SSL challenges, 100% WireGuard-only privacy |
 | **20** | [Janus Unified CLI](guides/20-janus-unified-cli.md) | ✅ Completed | Terminal dashboard (`janus status`), 1-click Windows switch, manual backup & log tailing |
 | **21** | [GRUB Boot Management](guides/21-grub-boot-management-and-troubleshooting.md) | ✅ Completed | Enforced unattended auto-boot to Ubuntu, GRUB env variable cleanup & dual-boot runbook |
+| **22** | [API Standards & Testing](guides/22-api-standards-documentation-and-testing.md) | ✅ Completed | Bruno git-native collections, Scalar zero-overhead docs, Spectral CI linting |
+| **23** | [FileBrowser Quantum Cloud Drive](guides/23-filebrowser-quantum-cloud-drive.md) | ✅ Completed | Self-hosted Google Drive alternative, project isolation, video/audio streaming, ~30MB RAM |
 
 ---
 
@@ -187,6 +189,13 @@ A documentation repository and operational guide for running a dual-purpose pers
     * Git-committed API collections and smoke tests with Bruno (`.bru` files in repo).
     * CI quality gates running `@usebruno/cli` on Janus self-hosted runner before Coolify deployments.
     * Enforced 5 Golden Endpoints (`/healthz`, `/readyz`, `/version`, `/openapi.json`, `/docs`) and RFC 7807 error format with GlitchTip correlation.
+
+23. [**Guide 23: Self-Hosted Cloud Drive with FileBrowser Quantum (FBQ)**](guides/23-filebrowser-quantum-cloud-drive.md)
+    * Self-hosted Google Drive alternative for project media, recordings, and design assets.
+    * In-browser streaming for MP4/MKV video recordings and image gallery lightboxes without heavy downloads.
+    * Direct file system access on 1TB HDD (`/data/storage/drive`) with zero proprietary database blobs.
+    * Multi-project isolation via scoped user permissions and password-protected, expiring share links.
+    * Ultra-lightweight Go container consuming **<35 MB RAM** on Coolify PaaS behind Traefik SSL.
 
 ---
 
