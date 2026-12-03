@@ -1,8 +1,8 @@
 # Guide 05: WETEN PCIe Switch Installation & App Pairing
 
-> **Status**: ⏳ **Pending Hardware Delivery**  
-> * **Required Hardware**: WETEN JH-PcPro PCIe WiFi Remote Power Switch card.
-> * **Next Action**: Execute once the physical PCIe card arrives in the mail.
+> **Status**: ✅ **Completed & Operational**  
+> * **Installed Hardware**: Tuya / eWeLink PCIe WiFi Remote Power Switch Card ([AliExpress Item 1005006090821609](https://pt.aliexpress.com/item/1005006090821609.html), WETEN JH-PcPro compatible).  
+> * **Verified**: Connected to motherboard `PANEL` header, paired with app, and tested for remote power-on and ACPI shutdown.
 
 This guide details physically installing the **WETEN JH-PcPro** card into your **ASUS PRIME Z370-A** motherboard, wiring the splitter cables, and pairing the device with the **Smart Life / Tuya** app and wireless desk button.
 
