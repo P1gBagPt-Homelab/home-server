@@ -4,7 +4,7 @@
 > * **Zero-Knowledge Encryption**: AES-256 via `janus-backup-encrypted` (`rclone crypt`).
 > * **Storage Target**: Dedicated 5 TB Google Drive (`JanusBackups` folder).
 > * **Automated Script**: `/data/scripts/backup-janus.sh` (Postgres dump + Docmost + Vaultwarden + Uptime Kuma + WireGuard + Coolify).
-> * **Retention Policy**: 14 days locally on Disk 4, 60 days in the cloud.
+> * **Retention Policy**: 14 days locally on Disk 4, 7 most recent copies in the cloud.
 
 Never lose your databases, Docmost wiki documentation, or mini-project code. This guide sets up an automated **3-2-1 backup pipeline**: fast daily local snapshots on Server Disk 4, paired with **zero-knowledge encrypted offsite backups** to your **5 TB Google Drive** using **Rclone**.
 
@@ -111,7 +111,7 @@ TODAY=$(date +"%Y-%m-%d")
 BACKUP_DIR="/data/backups/daily"
 TEMP_DIR="/data/backups/temp/$DATE"
 LOCAL_RETENTION_DAYS=14
-CLOUD_RETENTION_DAYS=60
+CLOUD_RETENTION_COUNT=7   # keep the 7 most recent backups in the cloud
 
 # Check if a backup already exists for today (pass --force to override)
 if [ "$1" != "--force" ]; then
@@ -162,9 +162,16 @@ rclone copy "$BACKUP_DIR/$ARCHIVE_NAME" janus-backup-encrypted:daily/ --transfer
 echo "Purging local backups older than $LOCAL_RETENTION_DAYS days..."
 find "$BACKUP_DIR" -type f -name "janus_backup_*.tar.gz" -mtime +$LOCAL_RETENTION_DAYS -delete
 
-# (With 5TB available, we keep 60 days of history in the cloud)
-echo "Purging cloud backups older than $CLOUD_RETENTION_DAYS days..."
-rclone delete --min-age ${CLOUD_RETENTION_DAYS}d janus-backup-encrypted:daily/ 2>/dev/null || true
+# Count-based: keep the newest $CLOUD_RETENTION_COUNT copies, delete the rest.
+# Filenames embed the timestamp, so a name sort is a chronological sort.
+# (Count-based so copies are never lost while the on-demand server is off.)
+echo "Keeping the $CLOUD_RETENTION_COUNT most recent cloud backups..."
+rclone lsf janus-backup-encrypted:daily/ --files-only --include "janus_backup_*.tar.gz" \
+    | sort | head -n -"$CLOUD_RETENTION_COUNT" \
+    | while read -r OLD_BACKUP; do
+        echo "  Deleting cloud backup: $OLD_BACKUP"
+        rclone deletefile "janus-backup-encrypted:daily/$OLD_BACKUP" || true
+    done
 
 echo "[$DATE] Backup completed successfully!"
 ```

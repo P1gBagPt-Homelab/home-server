@@ -114,7 +114,7 @@ A documentation repository and operational guide for running a dual-purpose pers
     * Automated 3-2-1 backup pipeline: local daily snapshots on Disk 4 + encrypted sync to **5 TB Google Drive**.
     * PostgreSQL database dumps, Docmost wiki storage, and Docker volumes.
     * Client-side zero-knowledge encryption via Rclone Crypt (Google cannot scan your files).
-    * 60-day cloud retention and 5-minute disaster recovery protocol.
+    * 7-copy cloud retention and 5-minute disaster recovery protocol.
 
 11. [**Guide 11: JanusDeck Command Center & Remote Management Portal**](guides/11-janus-deck-command-center.md)
     * Standalone open-source web dashboard built with Svelte 5 + FastAPI deployed via Coolify (`control.your-domain.duckdns.org`).
